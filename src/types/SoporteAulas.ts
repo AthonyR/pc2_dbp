@@ -6,7 +6,7 @@ export type SoporteAula{
     status:string
     description:string
 }
-export type SoporteAulaDetail
+export type SoporteAulaDetail= SoporteAula & {}
 
 export type SoporteAulaPage{
     items:SoporteAula[]
@@ -14,4 +14,8 @@ export type SoporteAulaPage{
     size:number
     totalItems:number
     totalPages:number
+}
+export type errordevuelve{
+    code:string
+    message:string
 }
