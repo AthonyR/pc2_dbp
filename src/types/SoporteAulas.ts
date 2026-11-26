@@ -1,21 +1,20 @@
-export type SoporteAula{
-    id:number
-    name:string
-    building:string
-    floor:string
-    status:string
-    description:string
+﻿export type SoporteAula = {
+  id: number
+  name: string
+  building: string
+  floor: number | string
+  status: string
+  description: string
 }
-export type SoporteAulaDetail= SoporteAula & {}
-
-export type SoporteAulaPage{
-    items:SoporteAula[]
-    pages:number
-    size:number
-    totalItems:number
-    totalPages:number
+export type SoporteAulaPage = {
+  items: SoporteAula[]
+  page: number
+  size: number
+  totalItems: number
+  totalPages: number
 }
-export type errordevuelve{
-    code:string
-    message:string
+export type Ticket = {
+  id: number
+  description: string
+  status?: string
 }

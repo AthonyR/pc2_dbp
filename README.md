@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+﻿# Soporte en aulas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend de PC2 con React, TypeScript, React Router, Axios y Tailwind.
 
-Currently, two official plugins are available:
+## Ejecutar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+La URL predeterminada es `http://localhost:3002/api`. Para cambiarla, copia `.env.example` a `.env` y configura `VITE_API_URL` antes de iniciar o compilar.
+
+```sh
+npm run build
+npm run lint
+npm run preview
+```
+
+Al desplegar, configura el servidor para servir `index.html` en las rutas de React Router.
+
+## Flujo
+
+Registro, login, JWT en localStorage, cierre de sesión y redirección ante 401. Listado de aulas paginado por el servidor, detalle y creación de tickets. Las consultas incluyen carga, vacío, error y reintento. La descripción se recorta con `trim()` antes de validar y enviar. Se muestran el resultado y los conflictos de aula cerrada.
+
+## Contrato utilizado
+
+No había documentación en `Posible_url` y el servidor local del borrador no estaba disponible. Se conservaron del borrador la URL base, los campos del aula y las rutas `/locations` y `/locations/:id/tickets`. Se infiere POST para crear el ticket con `{ description }`, respuesta con `id`, `description` y `status` opcional. La paginación utiliza `page`, `size`, `items`, `totalItems` y `totalPages`.
+
+Los límites de descripción de 10 a 200 caracteres, el registro y el código `LOCATION_CLOSED` se basan en la referencia de estudio de mantenimiento. También se reconoce `RESOURCE_CLOSED` y se muestran los mensajes de error del servidor. Estas inferencias deben contrastarse con el contrato real cuando esté disponible; no se ha verificado integración con un backend real.
